@@ -19,9 +19,22 @@ main:
 
     ; TODO: calculate the sum of first N fibonacci numbers
     ;       (f(0) = 0, f(1) = 1)
+    mov rcx, [N]
+    xor rbx, rbx     ; f 0 = 0
+    mov rdx, 1       ; f 1 = 1
     xor rax, rax     ;store the sum in rax
 
     ; Use the loop instruction
+
+loopfib: 
+    add rax, rbx ; rax = 0 -> 1
+    mov r8, rbx  ; r8 =0  -> 1
+    add rbx, rdx ; rbx= 1 -> 1 
+    mov rdx, r8 ; rdx=0 -> 1
+
+    loop loopfib
+
+
 
     mov rdi, sum_print_format
     mov rsi, [N]
