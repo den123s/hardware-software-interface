@@ -18,6 +18,27 @@ main:
     ; TODO push the elements of the array on the stack
     ; TODO retrieve the elements (pop) from the stack into the output array
 
+    xor rcx,rcx
+push: 
+    cmp rcx, ARRAY_LEN
+    je reset_rcx
+
+    push qword [input + rcx*8]
+    add rcx,1
+    jmp push
+
+reset_rcx:
+    xor rcx,rcx
+
+pop:
+    cmp rcx, ARRAY_LEN
+    je finish
+
+    pop qword[output + rcx*8]
+    add rcx,1
+    jmp pop
+
+finish:
     PRINTF64 `Reversed array: \n\x0`
     xor rcx, rcx
 print_array:
