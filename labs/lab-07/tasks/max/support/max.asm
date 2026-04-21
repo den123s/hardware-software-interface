@@ -14,6 +14,16 @@ main:
 
     ; TODO: get maximum value. You are only allowed to use one conditional jump and push/pop instructions.
 
+start:
+    cmp rax, rbx
+    ja finish
+
+    push rax
+    push rbx
+    pop rax
+    pop rbx
+
+finish:
     PRINTF64 `Max value is: %ld\n\x0`, rax ; print maximum value
 
     mov rsp, rbp
